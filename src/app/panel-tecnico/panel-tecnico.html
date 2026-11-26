@@ -1,0 +1,28 @@
+<section class="panel">
+  <h1>Mis instalaciones</h1>
+  <p class="panel__sub">Solicitudes que te ha asignado el administrador.</p>
+
+  <div class="top">
+    @if (contar('Aprobada') > 0) {
+      <div class="alert">
+        <div class="alert__big">{{ contar('Aprobada') }} instalaciones pendientes</div>
+        <div class="alert__small">Instala la línea y márcala como activa.</div>
+      </div>
+    } @else {
+      <div class="alert alert--ok">
+        <div class="alert__big">No tienes instalaciones pendientes</div>
+        <div class="alert__small">Cuando te asignen una, aparecerá aquí.</div>
+      </div>
+    }
+
+    <a class="stat" routerLink="/solicitudes" [queryParams]="{ estado: 'Aprobada' }">
+      <div class="stat__n">{{ contar('Aprobada') }}</div>
+      <div class="stat__l">Por instalar</div>
+    </a>
+
+  <a class="stat" routerLink="/solicitudes" [queryParams]="{ estado: 'Activa' }">
+  <div class="stat__n">{{ contar('Activa') }}</div>
+  <div class="stat__l">Activadas</div>
+</a>
+  </div>
+</section>

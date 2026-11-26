@@ -1,0 +1,60 @@
+<header class="page-header">
+  <h1 class="page-title">Lista de solicitudes</h1>
+  <p class="page-subtitle">
+    {{ visibles().length }} solicitudes
+    @if (filtroEstado()) {
+    · estado: {{ filtroEstado() }}
+    } @else {
+    en total
+    }
+  </p>
+</header>
+<div class="buscador">
+  <input #caja class="buscador__campo" type="search" placeholder="Buscar por DNI o teléfono" [value]="busqueda()"
+    (input)="busqueda.set(caja.value)" />
+</div>
+
+<div class="table-wrapper">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Cliente</th>
+        <th>DNI</th>
+        <th>Teléfono</th>
+        <th>Fibra</th>
+        <th>Estado</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      @for (s of visibles(); track s._id) {
+      <tr>
+        <td>
+          <a [routerLink]="['/solicitud', s._id]">
+            <span class="cliente__nombre">{{ s.cliente.nombre }} {{ s.cliente.apellido }}</span>
+          </a>
+          <span class="cliente__email">{{ s.cliente.email }}</span>
+        </td>
+        <td>{{ s.cliente.dni }}</td>
+        <td>{{ s.cliente.telefono }}</td>
+        <td>{{ s.servicio.fibra }}</td>
+        <td>
+          <span class="badge badge--{{ s.estado.toLowerCase() }}">{{ s.estado }}</span>
+        </td>
+      </tr>
+      } @empty {
+      <tr>
+        <td colspan="5" class="table__empty">
+          @if (busqueda().trim()) {
+          No hay solicitudes que coincidan con "{{ busqueda() }}".
+          } @else if (filtroEstado()) {
+          No hay solicitudes en estado {{ filtroEstado() }}.
+          } @else {
+          Todavía no hay solicitudes.
+          }
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>

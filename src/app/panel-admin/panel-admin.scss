@@ -1,0 +1,275 @@
+@use '../../variables' as v;
+
+.panel {
+  max-width: 1600px;
+
+  h1 {
+    margin: 0;
+    font-size: 1.9rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+  }
+
+  &__sub {
+    margin: 0.4rem 0 0;
+    color: #64748b;
+  }
+
+  &__title {
+    margin: 2rem 0 0.9rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #0f172a;
+  }
+}
+
+/* Franja de aviso  */
+.alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+  padding: 1.5rem 1.75rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, v.$color-primary, #3b5bdb);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(38, 64, 168, 0.25);
+
+  &__title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+
+  &__text {
+    margin: 0.35rem 0 0;
+    color: #dbe4ff;
+  }
+
+  &__btn {
+    flex: none;
+    padding: 0.75rem 1.4rem;
+    border-radius: 10px;
+    background: #fff;
+    color: v.$color-primary;
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover {
+      background: #eef2ff;
+    }
+  }
+}
+
+/* ===== Tarjetas por estado ===== */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    box-shadow 0.15s,
+    transform 0.15s;
+
+  &:hover {
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+    transform: translateY(-2px);
+  }
+
+  &__icon {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 14px;
+  }
+
+  &__dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__number {
+    font-size: 2.6rem;
+    font-weight: 800;
+    line-height: 1;
+    color: #0f172a;
+  }
+
+  &__label {
+    margin-top: 0.35rem;
+    color: #64748b;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  &__link {
+    margin-left: auto;
+    color: v.$color-primary;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  /* un color por estado */
+  &--solicitada {
+    .stat__icon { background: #fef3c7; }
+    .stat__dot { background: #b45309; }
+  }
+
+  &--aprobada {
+    .stat__icon { background: #e0e7ff; }
+    .stat__dot { background: v.$color-primary; }
+  }
+
+  &--activa {
+    .stat__icon { background: #dcfce7; }
+    .stat__dot { background: #15803d; }
+  }
+
+  &--rechazada {
+    .stat__icon { background: #fee2e2; }
+    .stat__dot { background: #b91c1c; }
+  }
+
+  &--suspendida {
+    .stat__icon { background: #ffedd5; }
+    .stat__dot { background: #c2410c; }
+  }
+
+  &--cancelada {
+    .stat__icon { background: #e2e8f0; }
+    .stat__dot { background: #475569; }
+  }
+}
+
+/* ===== Últimas solicitudes (tabla) ===== */
+.recent {
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th {
+      padding: 0.85rem 1.4rem;
+      border-bottom: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #64748b;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-align: left;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 1rem 1.4rem;
+      border-bottom: 1px solid #f1f5f9;
+      color: #0f172a;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+  }
+
+  &__name {
+    display: block;
+    font-weight: 700;
+  }
+
+  &__email {
+    display: block;
+    color: #64748b;
+    font-size: 0.875rem;
+  }
+
+  &__empty {
+    color: #64748b;
+    text-align: center;
+  }
+}
+
+.panel__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+
+  a {
+    color: v.$color-primary;
+    font-weight: 600;
+    text-decoration: none;
+  }
+}
+
+/* Etiqueta de estado*/
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+
+  &::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  &--solicitada { background: #fef3c7; color: #92400e; }
+  &--aprobada { background: #e0e7ff; color: #1e3a8a; }
+  &--activa { background: #dcfce7; color: #166534; }
+  &--rechazada { background: #fee2e2; color: #991b1b; }
+  &--suspendida { background: #ffedd5; color: #9a3412; }
+  &--cancelada { background: #e2e8f0; color: #334155; }
+}
+
+@media (max-width: 1100px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 719px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .alert {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .recent {
+    overflow-x: auto;
+  }
+}

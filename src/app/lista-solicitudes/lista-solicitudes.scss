@@ -1,0 +1,125 @@
+@use '../../variables' as v;
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: v.$color-navy;
+}
+
+.page-subtitle {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: v.$color-text-muted;
+}
+
+.table-wrapper {
+  background: v.$color-surface;
+  border: 1px solid v.$color-border;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgb(16 24 40 / 6%);
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.925rem;
+  color: v.$color-text;
+
+  th,
+  td {
+    padding: 16px 20px;
+    border-bottom: 1px solid #eef0f3;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+
+  th {
+    padding-block: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: v.$color-text-muted;
+    background: #f9fafb;
+    border-bottom-color: v.$color-border;
+  }
+
+  td {
+    font-variant-numeric: tabular-nums;
+  }
+
+  tbody tr {
+    transition: background-color 0.15s;
+
+    &:hover {
+      background: #f9fafb;
+    }
+
+    &:last-child td {
+      border-bottom: none;
+    }
+  }
+
+  &__empty {
+    padding: 48px 20px;
+    text-align: center;
+    color: v.$color-text-muted;
+  }
+}
+
+.cliente {
+  &__nombre {
+    display: block;
+    font-weight: 600;
+  }
+
+  &__email {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.8rem;
+    color: v.$color-text-muted;
+  }
+}
+  a {
+    color: v.$color-text;
+    text-decoration: none;
+
+    &:hover {
+      color: v.$color-primary;
+      text-decoration: underline;
+    }
+  }
+.buscador {
+  margin-bottom: 16px;
+
+  &__campo {
+    width: 100%;
+    max-width: 360px;
+    padding: 10px 14px;
+    font: inherit;
+    color: v.$color-text;
+    background: v.$color-surface;
+    border: 1px solid v.$color-border;
+    border-radius: 8px;
+
+    &:focus {
+      outline: none;
+      border-color: v.$color-primary;
+    }
+  }
+}
+
+@media (max-width: 719px) {
+  .table th,
+  .table td {
+    padding: 12px 14px;
+  }
+}

@@ -1,0 +1,41 @@
+<h1 class="page-title">Ofertas y novedades</h1>
+
+<section class="section">
+  <h2 class="section__title">Ofertas</h2>
+  <div class="cards">
+    @for (oferta of ofertas; track oferta.titulo) {
+      <article class="card" [class.card--featured]="oferta.etiqueta">
+        @if (oferta.etiqueta) {
+          <span class="card__badge">{{ oferta.etiqueta }}</span>
+        }
+        <img class="card__image" [src]="oferta.imagen" alt="" />
+
+        <div class="card__body">
+          <h3 class="card__title">{{ oferta.titulo }}</h3>
+          <p class="card__price"><strong>{{ oferta.precio }} €</strong><span>/mes</span></p>
+
+          <ul class="card__features">
+            @for (c of oferta.caracteristicas; track c) {
+              <li>{{ c }}</li>
+            }
+          </ul>
+
+          <a class="card__cta" routerLink="/nueva">Crear solicitud</a>
+        </div>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section__title">Novedades</h2>
+  <div class="cards">
+    @for (novedad of novedades; track novedad.titulo) {
+      <article class="card">
+      <img class="card__image" [src]="novedad.imagen" alt="" />
+        <h3 class="card__title">{{ novedad.titulo }}</h3>
+        <p class="card__text">{{ novedad.detalle }}</p>
+      </article>
+    }
+  </div>
+</section>

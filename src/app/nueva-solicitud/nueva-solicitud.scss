@@ -1,0 +1,315 @@
+@use '../../variables' as v;
+
+.nueva {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: 1.75rem;
+  color: #0f172a;
+  text-align: center;
+}
+
+/* ===== Stepper ===== */
+.stepper {
+  display: flex;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    position: relative;
+    flex: 1;
+    text-align: center;
+
+    /* línea que une con el paso anterior */
+    &::before {
+      content: '';
+      position: absolute;
+      top: 18px;
+      left: -50%;
+      width: 100%;
+      height: 2px;
+      background: #e2e8f0;
+      z-index: 0;
+    }
+
+    &:first-child::before {
+      display: none;
+    }
+
+    &--active::before,
+    &--done::before {
+      background: v.$color-primary;
+    }
+  }
+
+  &__circle {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin: 0 auto;
+    border: 2px solid #cbd5e1;
+    border-radius: 50%;
+    background: #fff;
+    color: #64748b;
+    font-weight: 700;
+  }
+
+  &__label {
+    display: block;
+    margin-top: 0.5rem;
+    color: #64748b;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  &__item--active &__circle {
+    border-color: v.$color-primary;
+    background: v.$color-primary;
+    color: #fff;
+    box-shadow: 0 0 0 4px #e0e7ff;
+  }
+
+  &__item--done &__circle {
+    border-color: v.$color-primary;
+    background: v.$color-primary;
+    color: #fff;
+  }
+
+  &__item--active &__label,
+  &__item--done &__label {
+    color: #0f172a;
+  }
+}
+
+/* ===== Tarjeta del formulario ===== */
+.form {
+  padding: 1.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+
+  h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.2rem;
+    color: #0f172a;
+  }
+
+  label {
+    display: block;
+    margin: 1rem 0 0.35rem;
+    color: #1e293b;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .form__legend {
+    margin: 1.25rem 0 0.4rem;
+    color: #1e293b;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  input:not([type='checkbox']),
+  select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    color: #0f172a;
+    font: inherit;
+
+    &::placeholder {
+      color: #94a3b8;
+    }
+
+    &:focus {
+      border-color: v.$color-primary;
+      outline: 2px solid v.$color-primary;
+      outline-offset: 1px;
+    }
+
+    &.ng-invalid.ng-touched {
+      border-color: #b91c1c;
+    }
+  }
+}
+
+/* ===== Tarjetas de opciones (fibra y extras) ===== */
+.options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.form .option {
+  position: relative;
+  display: flex ;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0.9rem 0.5rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  background: #fff;
+  color: #1e293b;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    color 0.15s;
+
+  /* el input real se oculta, pero sigue funcionando con teclado */
+  input[type] {
+    position: absolute;
+    width: 0;
+    height: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  &:hover {
+    border-color: v.$color-primary;
+  }
+
+  &:focus-within {
+    outline: 2px solid v.$color-primary;
+    outline-offset: 2px;
+  }
+
+  &--selected {
+    border-color: v.$color-primary;
+    background: #eef2ff;
+    color: v.$color-primary;
+  }
+}
+
+/* ===== Textos de ayuda y errores ===== */
+.hint {
+  display: block;
+  margin-top: 0.35rem;
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.error {
+  margin: 0.35rem 0 0;
+  color: #b91c1c;
+  font-size: 0.85rem;
+}
+
+/* ===== Resumen (paso 3) ===== */
+.summary {
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+
+  h3 {
+    margin: 0 0 0.75rem;
+    color: #64748b;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 0.4rem 1rem;
+    margin: 0;
+  }
+
+  dt {
+    color: #64748b;
+    font-size: 0.9rem;
+  }
+
+  dd {
+    margin: 0;
+    color: #0f172a;
+    font-weight: 600;
+  }
+}
+
+/* ===== Botones ===== */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+.btn {
+  padding: 0.65rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &--primary {
+    background: v.$color-primary;
+    color: #fff;
+
+    &:hover:not(:disabled) {
+      filter: brightness(1.1);
+    }
+  }
+
+  &--secondary {
+    margin-right: auto;
+    border-color: #cbd5e1;
+    background: #fff;
+    color: #1e293b;
+
+    &:hover {
+      background: #f1f5f9;
+    }
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+/* ===== Móvil ===== */
+@media (max-width: 719px) {
+  .form {
+    padding: 1.25rem;
+  }
+
+  .options {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stepper__label {
+    font-size: 0.75rem;
+  }
+
+  .summary dl {
+    grid-template-columns: 70px 1fr;
+  }
+}

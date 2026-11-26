@@ -1,0 +1,272 @@
+@use '../../variables' as v;
+
+// ===== Layout =====
+.login {
+  min-height: 100vh;
+  display: flex;
+  flex-wrap: wrap;
+
+  // Panel izquierdo
+  &__brand {
+    flex: 1 1 360px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 48px 56px;
+    background: v.$color-primary;
+    color: #fff;
+  }
+
+  &__illustration {
+    display: flex;
+    justify-content: center;
+
+    svg {
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+    }
+  }
+
+  &__hero {
+    max-width: 480px;
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.25;
+      text-wrap: balance;
+      color: #fff;
+    }
+
+    p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.6;
+      text-wrap: pretty;
+      color: #dbeafe;
+    }
+  }
+
+  &__eyebrow {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #bfdbfe;
+  }
+
+  // Panel derecho
+  &__main {
+    flex: 1 1 360px;
+    display: grid;
+    place-items: center;
+    padding: 48px 24px;
+    background: v.$color-surface;
+  }
+
+  &__content {
+    width: 100%;
+    max-width: 400px;
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: v.$color-navy;
+    }
+  }
+
+  &__foot {
+    margin: 32px 0 0;
+    font-size: 0.8125rem;
+    color: v.$color-text-muted;
+    text-align: center;
+  }
+}
+
+.subtitle {
+  margin: 0 0 28px;
+  font-size: 0.95rem;
+  color: v.$color-text-muted;
+}
+
+// ===== Brand (logo + nombre) =====
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  &__name {
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+}
+
+// ===== Ilustración SVG =====
+.flow-line {
+  stroke: #93c5fd;
+  stroke-width: 3;
+  stroke-dasharray: 2 10;
+  stroke-linecap: round;
+  animation: flow 1.2s linear infinite;
+}
+
+@keyframes flow {
+  to { stroke-dashoffset: -12; }
+}
+
+.node {
+  fill: v.$color-navy;
+  stroke: #fff;
+  stroke-width: 2;
+
+  &--main {
+    fill: #fff;
+    stroke: none;
+  }
+
+  &__icon {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+
+    &--main {
+      stroke: v.$color-primary;
+      stroke-width: 3;
+    }
+  }
+
+  &__label {
+    fill: #dbeafe;
+    font-size: 15px;
+    font-weight: 700;
+    text-anchor: middle;
+  }
+}
+
+// ===== Formulario =====
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: v.$color-text;
+  }
+
+  input {
+    height: 48px;
+    padding: 0 14px;
+    font: inherit;
+    font-size: 0.95rem;
+    color: v.$color-text;
+    background: #f9fafb;
+    border: 1px solid v.$color-input-border;
+    border-radius: v.$radius;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &::placeholder { color: v.$color-input-border; }
+
+    &:focus {
+      outline: none;
+      border-color: v.$color-focus;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+
+    &.ng-touched.ng-invalid { border-color: v.$color-error; }
+  }
+}
+
+.error {
+  margin: 0;
+  font-size: 0.8rem;
+  color: v.$color-error;
+}
+
+.alert {
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  color: v.$color-error;
+  background: v.$color-error-bg;
+  border: 1px solid v.$color-error-border;
+  border-radius: v.$radius;
+}
+
+.btn {
+  height: 48px;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: v.$color-primary;
+  border: none;
+  border-radius: v.$radius;
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover { background: v.$color-primary-hover; }
+
+  &:focus-visible {
+    outline: 3px solid v.$color-focus;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+// ===== Tableta (720px - 1024px): mismo diseño, menos espacio =====
+@media (min-width: 720px) and (max-width: 1144px) {
+  .login {
+    &__brand { padding: 40px 32px; }
+    &__main { padding: 40px 24px; }
+    &__hero h2 { font-size: 1.5rem; }
+  }
+}
+
+// ===== Móvil (< 720px): una columna, logo + formulario =====
+@media (max-width: 719px) {
+  .login {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    min-height: 100dvh;
+
+    &__brand {
+      flex: 0 0 auto;      // solo lo que mide su contenido
+      padding: 34px 20px;
+      gap: 0;
+    }
+
+    &__illustration,
+    &__hero { display: none; }
+
+    &__main {
+      flex: 1 0 auto;      // ocupa todo el alto que sobra
+      padding: 32px 20px;
+    }
+  }
+}
+
+// ===== Accesibilidad: sin animación si el usuario lo pide =====
+@media (prefers-reduced-motion: reduce) {
+  .flow-line { animation: none; }
+}

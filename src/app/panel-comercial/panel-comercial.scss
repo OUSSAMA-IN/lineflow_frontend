@@ -1,0 +1,190 @@
+@use '../../variables' as v;
+
+/* ============================
+   1. TÍTULOS DE LA PÁGINA
+   ============================ */
+.page-title {
+  margin: 0 0 24px;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: v.$color-navy;
+}
+
+.section {
+  margin-bottom: 40px;
+}
+
+.section__title {
+  margin: 0 0 16px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: v.$color-text;
+}
+
+/* ============================
+   2. CUADRÍCULA DE TARJETAS
+   ============================ */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);  
+  gap: 24px;
+}
+
+/* ============================
+   3. TARJETA (caja base)
+   ============================ */
+.card {
+  position: relative;                      
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;                       
+  background: v.$color-surface;
+  border: 1px solid v.$color-border;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.card__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 8;
+  object-fit: cover;                       /* la imagen llena el recuadro */
+}
+
+/* ============================
+   4. TARJETA SIMPLE (novedades)
+   ============================ */
+.card__title {
+  margin: 16px 16px 4px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: v.$color-navy;
+}
+
+.card__text {
+  margin: 0 16px 16px;
+  font-size: 0.9rem;
+  color: v.$color-text-muted;
+}
+
+/* ============================
+   5. TARJETA DE OFERTA
+   ============================ */
+.card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;                               
+  padding: 20px;
+}
+
+.card__body .card__title {
+  margin: 0 0 4px;                       
+}
+
+/* Precio */
+.card__price {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 4px 0 16px;
+}
+
+.card__price strong {
+  font-size: 2rem;
+  font-weight: 800;
+  color: v.$color-navy;
+}
+
+.card__price span {
+  font-size: 0.9rem;
+  color: v.$color-text-muted;
+}
+
+/* Lista de ventajas */
+.card__features {
+  flex: 1;                                
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.card__features li {
+  position: relative;
+  padding-left: 28px;
+  font-size: 0.9rem;
+  color: v.$color-text;
+}
+
+.card__features li::before {               /* el check ✓ en un círculo */
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: 1px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: v.$color-primary;
+  background: #dbeafe;
+  border-radius: 50%;
+}
+
+/* Botón */
+.card__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+  background: v.$color-primary;
+  border-radius: v.$radius;
+  transition: background 0.2s;
+}
+
+.card__cta:hover {
+  background: v.$color-primary-hover;
+}
+
+.card__cta:focus-visible {
+  outline: 3px solid v.$color-focus;
+  outline-offset: 2px;
+}
+
+/* Etiqueta "Más vendida" */
+.card__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #1f2937;
+  background: #fbbf24;
+  border-radius: 999px;
+}
+
+/* Oferta destacada */
+.card--featured {
+  border-color: v.$color-primary;
+  box-shadow: 0 0 0 2px v.$color-primary, 0 8px 24px rgba(37, 99, 235, 0.15);
+}
+
+/* ============================
+   6. RESPONSIVE
+   ============================ */
+@media (max-width: 1024px) {              /* tableta: 2 columnas */
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 719px) {               /* móvil: 1 columna */
+  .cards { grid-template-columns: 1fr; }
+}

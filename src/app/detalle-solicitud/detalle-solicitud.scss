@@ -1,0 +1,109 @@
+@use '../../variables' as v;
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: v.$color-navy;
+}
+
+.card {
+  background: v.$color-surface;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.card__title {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: v.$color-navy;
+}
+
+.datos {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 8px 16px;
+  margin: 0;
+
+  dt {
+    font-weight: 600;
+    color: v.$color-text-muted;
+  }
+
+  dd {
+    margin: 0;
+    color: v.$color-text;
+  }
+
+  dd span:not(:last-child)::after {
+    content: ', ';
+  }
+}
+
+.acciones {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.btn {
+  padding: 0.55rem 1.1rem;
+  border: 1px solid v.$color-primary;
+  border-radius: v.$radius;
+  background: v.$color-primary;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: v.$color-primary-hover;
+  }
+
+  &--secondary {
+    border-color: v.$color-border;
+    background: v.$color-surface;
+    color: v.$color-text;
+
+    &:hover:not(:disabled) {
+      background: v.$color-bg;
+    }
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.selector {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+
+  &__campo {
+    min-width: 240px;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid v.$color-input-border;
+    border-radius: v.$radius;
+    background: v.$color-surface;
+    color: v.$color-text;
+    font: inherit;
+  }
+
+  .acciones {
+    margin-left: 0;
+  }
+}

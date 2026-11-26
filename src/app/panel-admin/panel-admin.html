@@ -1,0 +1,31 @@
+<div class="panel">
+  <h1>Panel del administrador</h1>
+  <p class="panel__sub">Resumen del estado de todas las solicitudes.</p>
+
+  @if (contar('Solicitada') > 0) {
+    <div class="alert">
+      <div>
+        <p class="alert__title">
+          {{ contar('Solicitada') }}
+          {{ contar('Solicitada') === 1 ? 'solicitud espera' : 'solicitudes esperan' }} su aprobación
+        </p>
+        <p class="alert__text">Revisa los datos, asigna un técnico y aprueba o rechaza.</p>
+      </div>
+      <a class="alert__btn" routerLink="/solicitudes" [queryParams]="{ estado: 'Solicitada' }">Ver solicitudes →</a>
+    </div>
+  }
+
+  <h2 class="panel__title">Solicitudes por estado</h2>
+  <div class="stats">
+    @for (e of estados; track e) {
+      <a class="stat stat--{{ e.toLowerCase() }}" routerLink="/solicitudes" [queryParams]="{ estado: e }">
+        <span class="stat__icon"><span class="stat__dot"></span></span>
+        <span class="stat__body">
+          <span class="stat__number">{{ contar(e) }}</span>
+          <span class="stat__label">{{ e }}s</span>
+        </span>
+        <span class="stat__link">Ver →</span>
+      </a>
+    }
+  </div>
+</div>

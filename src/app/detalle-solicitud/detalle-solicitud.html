@@ -1,0 +1,100 @@
+@if (solicitud(); as s) {
+<header class="page-header">
+  <h1 class="page-title">{{ s.cliente.nombre }} {{ s.cliente.apellido }}</h1>
+  <span class="badge badge--{{ s.estado.toLowerCase() }}">{{ s.estado }}</span>
+
+  @if (acciones().length > 0 && !eligiendoTecnico()) {
+  <div class="acciones">
+    @for (a of acciones(); track a) {
+    <button type="button" (click)="pulsarAccion(a)" class="btn">{{ etiquetas[a] }}</button>
+    }
+  </div>
+  }
+</header>
+@if (eligiendoTecnico()) {
+<section class="card">
+  <h2 class="card__title">Asignar técnico</h2>
+  <div class="selector">
+    <select #sel class="selector__campo" (change)="tecnicoElegido.set(sel.value)">
+      <option value="">Elige un técnico</option>
+      @for (t of tecnicos(); track t._id) {
+      <option [value]="t._id">{{ t.nombre }} {{ t.apellido }} ({{ t.pendientes }} {{ t.pendientes === 1 ? 'pendiente' : 'pendientes' }})</option>
+      }
+    </select>
+    <div class="acciones">
+      <button type="button" class="btn btn--secondary" (click)="cancelarSelector()">Cancelar</button>
+      <button type="button" class="btn" [disabled]="!tecnicoElegido()"
+        (click)="confirmarAprobacion()">Confirmar</button>
+    </div>
+  </div>
+</section>
+}
+
+<section class="card">
+  <h2 class="card__title">Cliente</h2>
+  <dl class="datos">
+    <dt>DNI</dt>
+    <dd>{{ s.cliente.dni }}</dd>
+    <dt>Email</dt>
+    <dd>{{ s.cliente.email }}</dd>
+    <dt>Teléfono</dt>
+    <dd>{{ s.cliente.telefono }}</dd>
+    <dt>Dirección</dt>
+    <dd>{{ s.cliente.direccion }}</dd>
+  </dl>
+</section>
+<section class="card">
+  <h2 class="card__title">Servicio</h2>
+  <dl class="datos">
+    <dt>Fibra</dt>
+    <dd>{{ s.servicio.fibra}}</dd>
+    <dt>Extras</dt>
+    <dd>
+      @for (e of s.servicio.extras; track e) {
+      <span>{{ e }}</span>
+      } @empty {
+      Sin extras
+      }
+    </dd>
+  </dl>
+</section>
+<section class="card">
+  <h2 class="card__title">Pago</h2>
+  <dl class="datos">
+    <dt>Titular</dt>
+    <dd>{{ s.pago.titular }}</dd>
+  </dl>
+</section>
+<section class="card">
+  <h2 class="card__title">Gestión</h2>
+  <dl class="datos">
+    <dt>Comercial</dt>
+    <dd>{{ s.comercial.nombre }} {{ s.comercial.apellido }}</dd>
+    <dt>Técnico</dt>
+    @if(s.tecnico){
+    <dd>{{ s.tecnico.nombre }} {{ s.tecnico.apellido }}</dd> }
+    @else{
+    <dd>No asignado</dd>
+    }
+  </dl>
+</section>
+<section class="card">
+  <h2 class="card__title">Historial</h2>
+  <dl class="datos">
+    @if(s.historial.length > 0){
+    @for (o of s.historial; track o) {
+    <dt> Estado</dt>
+    <dd>{{ o.estado }}</dd>
+    <dt> Usuario</dt>
+    <dd>{{ o.usuario.nombre }} {{ o.usuario.apellido }} ({{ o.usuario.role }})</dd>
+    <dt> Fecha</dt>
+    <dd>{{ o.fecha | date: 'dd/MM/yyyy HH:mm' }}</dd>
+    }
+    }
+    @else{
+    <dd>No hay observaciones</dd>
+    }
+  </dl>
+
+</section>
+}
