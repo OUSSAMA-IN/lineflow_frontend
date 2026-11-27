@@ -1,3 +1,3 @@
 export const environment = {
-  apiUrl: 'https://CUANDO-DESPLEGUEMOS.com/api'
+  apiUrl: 'https://lineflow-backend.onrender.com/api'
 };
