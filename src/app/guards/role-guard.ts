@@ -11,15 +11,15 @@ export const roleGuard: CanActivateFn = (route, state) => {
   if (rolesPermitidos.includes(role)) {
     return true;
   }
-if (role === 'Administrador') {
-  return router.createUrlTree(['/admin']);
-}
-if (role === 'Tecnico') {
-  return router.createUrlTree(['/tecnico']);
-}
-if (role === 'Comercial') {
-  return router.createUrlTree(['/comercial']);
-}
-return router.createUrlTree(['/login']);
+  if (role === 'Administrador') {
+    return router.createUrlTree(['/admin']);
+  }
+  if (role === 'Tecnico') {
+    return router.createUrlTree(['/tecnico']);
+  }
+  if (role === 'Comercial') {
+    return router.createUrlTree(['/comercial']);
+  }
+  return router.createUrlTree(['/login']);
 
 };

@@ -6,7 +6,7 @@ import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-panel-admin',
-  imports: [RouterLink ],
+  imports: [RouterLink],
   templateUrl: './panel-admin.html',
   styleUrl: './panel-admin.scss',
 })

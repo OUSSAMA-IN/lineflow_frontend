@@ -2,18 +2,14 @@
   <h1>Nueva solicitud</h1>
 
   <ol class="stepper">
-    <li class="stepper__item"
-        [class.stepper__item--active]="paso() === 1"
-        [class.stepper__item--done]="paso() > 1">
+    <li class="stepper__item" [class.stepper__item--active]="paso() === 1" [class.stepper__item--done]="paso() > 1">
       <span class="stepper__circle">
         @if (paso() > 1) { ✓ } @else { 1 }
       </span>
       <span class="stepper__label">Cliente</span>
     </li>
 
-    <li class="stepper__item"
-        [class.stepper__item--active]="paso() === 2"
-        [class.stepper__item--done]="paso() > 2">
+    <li class="stepper__item" [class.stepper__item--active]="paso() === 2" [class.stepper__item--done]="paso() > 2">
       <span class="stepper__circle">
         @if (paso() > 2) { ✓ } @else { 2 }
       </span>
@@ -29,125 +25,123 @@
   <form class="form" [formGroup]="form" (ngSubmit)="enviar()">
 
     @if (paso() === 1) {
-      <div formGroupName="cliente">
-        <h2>Datos del cliente</h2>
+    <div formGroupName="cliente">
+      <h2>Datos del cliente</h2>
 
-        <label for="nombre">Nombre</label>
-        <input id="nombre" formControlName="nombre" />
-        @if (cliente.nombre.touched && cliente.nombre.invalid) {
-          <p class="error">El nombre es obligatorio.</p>
-        }
-        
-        <label for="apellido">Apellido</label>
-        <input id="apellido" formControlName="apellido" />
-        @if (cliente.apellido.touched && cliente.apellido.invalid) {
-          <p class="error">El apellido es obligatorio.</p>
-        }
+      <label for="nombre">Nombre</label>
+      <input id="nombre" formControlName="nombre" />
+      @if (cliente.nombre.touched && cliente.nombre.invalid) {
+      <p class="error">El nombre es obligatorio.</p>
+      }
 
-        <label for="dni">DNI / NIE</label>
-        <input id="dni" formControlName="dni" />
-        @if (cliente.dni.touched && cliente.dni.invalid) {
-          <p class="error">Escribe un DNI o NIE válido (por ejemplo 12345678Z).</p>
-        }
+      <label for="apellido">Apellido</label>
+      <input id="apellido" formControlName="apellido" />
+      @if (cliente.apellido.touched && cliente.apellido.invalid) {
+      <p class="error">El apellido es obligatorio.</p>
+      }
 
-        <label for="email">Email</label>
-        <input id="email" type="email" formControlName="email" />
-        @if (cliente.email.touched && cliente.email.invalid) {
-          <p class="error">Escribe un correo válido.</p>
-        }
+      <label for="dni">DNI / NIE</label>
+      <input id="dni" formControlName="dni" />
+      @if (cliente.dni.touched && cliente.dni.invalid) {
+      <p class="error">Escribe un DNI o NIE válido (por ejemplo 12345678Z).</p>
+      }
 
-        <label for="telefono">Teléfono</label>
-        <input id="telefono" formControlName="telefono" />
-        @if (cliente.telefono.touched && cliente.telefono.invalid) {
-          <p class="error">Escribe un teléfono válido de 9 números (empieza por 6, 7, 8 o 9).</p>
-        }
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" />
+      @if (cliente.email.touched && cliente.email.invalid) {
+      <p class="error">Escribe un correo válido.</p>
+      }
 
-        <label for="direccion">Dirección</label>
-        <input id="direccion" formControlName="direccion" />
-        @if (cliente.direccion.touched && cliente.direccion.invalid) {
-          <p class="error">La dirección es obligatoria.</p>
-        }
-      </div>
+      <label for="telefono">Teléfono</label>
+      <input id="telefono" formControlName="telefono" />
+      @if (cliente.telefono.touched && cliente.telefono.invalid) {
+      <p class="error">Escribe un teléfono válido de 9 números (empieza por 6, 7, 8 o 9).</p>
+      }
+
+      <label for="direccion">Dirección</label>
+      <input id="direccion" formControlName="direccion" />
+      @if (cliente.direccion.touched && cliente.direccion.invalid) {
+      <p class="error">La dirección es obligatoria.</p>
+      }
+    </div>
     }
 
     @if (paso() === 2) {
-      <div formGroupName="servicio">
-        <h2>Servicio</h2>
+    <div formGroupName="servicio">
+      <h2>Servicio</h2>
 
-        <p class="form__legend">Velocidad de fibra</p>
-        <div class="options">
-          @for (f of fibras; track f.valor) {
-            <label class="option" [class.option--selected]="servicio.fibra.value === f.valor">
-              <input type="radio" formControlName="fibra" [value]="f.valor" />
-              {{ f.etiqueta }}
-            </label>
-          }
-        </div>
-        @if (servicio.fibra.touched && servicio.fibra.invalid) {
-          <p class="error">Elige una velocidad.</p>
+      <p class="form__legend">Velocidad de fibra</p>
+      <div class="options">
+        @for (f of fibras; track f.valor) {
+        <label class="option" [class.option--selected]="servicio.fibra.value === f.valor">
+          <input type="radio" formControlName="fibra" [value]="f.valor" />
+          {{ f.etiqueta }}
+        </label>
         }
-
-        <p class="form__legend">Extras (opcional)</p>
-        <div class="options">
-          @for (e of extrasLista; track e.valor) {
-            <label class="option" [class.option--selected]="servicio.extras.value.includes(e.valor)">
-              <input type="checkbox"
-                     [checked]="servicio.extras.value.includes(e.valor)"
-                     (change)="alternarExtra(e.valor)" />
-              {{ e.etiqueta }}
-            </label>
-          }
-        </div>
       </div>
+      @if (servicio.fibra.touched && servicio.fibra.invalid) {
+      <p class="error">Elige una velocidad.</p>
+      }
+
+      <p class="form__legend">Extras (opcional)</p>
+      <div class="options">
+        @for (e of extrasLista; track e.valor) {
+        <label class="option" [class.option--selected]="servicio.extras.value.includes(e.valor)">
+          <input type="checkbox" [checked]="servicio.extras.value.includes(e.valor)"
+            (change)="alternarExtra(e.valor)" />
+          {{ e.etiqueta }}
+        </label>
+        }
+      </div>
+    </div>
     }
 
     @if (paso() === 3) {
-      <div class="summary">
-        <h3>Resumen</h3>
-        <dl>
-          <dt>Cliente</dt>
-          <dd>{{ cliente.nombre.value }} {{ cliente.apellido.value }}</dd>
-          <dt>DNI</dt>
-          <dd>{{ cliente.dni.value }}</dd>
-          <dt>Fibra</dt>
-          <dd>{{ servicio.fibra.value }}</dd>
-          <dt>Extras</dt>
-          <dd>{{ servicio.extras.value.length ? servicio.extras.value.join(', ') : 'Ninguno' }}</dd>
-        </dl>
-      </div>
+    <div class="summary">
+      <h3>Resumen</h3>
+      <dl>
+        <dt>Cliente</dt>
+        <dd>{{ cliente.nombre.value }} {{ cliente.apellido.value }}</dd>
+        <dt>DNI</dt>
+        <dd>{{ cliente.dni.value }}</dd>
+        <dt>Fibra</dt>
+        <dd>{{ servicio.fibra.value }}</dd>
+        <dt>Extras</dt>
+        <dd>{{ servicio.extras.value.length ? servicio.extras.value.join(', ') : 'Ninguno' }}</dd>
+      </dl>
+    </div>
 
-      <div formGroupName="pago">
-        <h2>Datos de pago</h2>
+    <div formGroupName="pago">
+      <h2>Datos de pago</h2>
 
-        <label for="titular">Titular de la cuenta</label>
-        <input id="titular" formControlName="titular" />
-        @if (pago.titular.touched && pago.titular.invalid) {
-          <p class="error">El titular es obligatorio.</p>
-        }
+      <label for="titular">Titular de la cuenta</label>
+      <input id="titular" formControlName="titular" />
+      @if (pago.titular.touched && pago.titular.invalid) {
+      <p class="error">El titular es obligatorio.</p>
+      }
 
-        <label for="iban">IBAN</label>
-        <input id="iban" formControlName="iban" placeholder="ES9121000418450200051332" (blur)="limpiarIban()"/>
-        <small class="hint">ES seguido de 22 números.</small>
-        @if (pago.iban.touched && pago.iban.invalid) {
-          <p class="error">Escribe un IBAN español válido.</p>
-        }
-      </div>
+      <label for="iban">IBAN</label>
+      <input id="iban" formControlName="iban" placeholder="ES9121000418450200051332" (blur)="limpiarIban()" />
+      <small class="hint">ES seguido de 22 números.</small>
+      @if (pago.iban.touched && pago.iban.invalid) {
+      <p class="error">Escribe un IBAN español válido.</p>
+      }
+    </div>
     }
 
     @if (errorMsg()) {
-      <p class="error" role="alert">{{ errorMsg() }}</p>
+    <p class="error" role="alert">{{ errorMsg() }}</p>
     }
 
     <div class="actions">
       @if (paso() > 1) {
-        <button type="button" class="btn btn--secondary" (click)="atras()">Atrás</button>
+      <button type="button" class="btn btn--secondary" (click)="atras()">Atrás</button>
       }
-      @if (paso() < 3) {
-        <button type="button" class="btn btn--primary" (click)="siguiente()">Siguiente</button>
-      }
-      @if (paso() === 3) {
+      @if (paso() < 3) { <button type="button" class="btn btn--primary" (click)="siguiente()">Siguiente</button>
+        }
+        @if (paso() === 3) {
         <button type="submit" class="btn btn--primary" [disabled]="enviando()">Crear solicitud</button>
-      }
+        }
     </div>
 
   </form>

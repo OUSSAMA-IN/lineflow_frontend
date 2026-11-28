@@ -17,6 +17,26 @@
   color: v.$color-text-muted;
 }
 
+.buscador {
+  margin-bottom: 16px;
+
+  &__campo {
+    width: 100%;
+    max-width: 360px;
+    padding: 10px 14px;
+    font: inherit;
+    color: v.$color-text;
+    background: v.$color-surface;
+    border: 1px solid v.$color-border;
+    border-radius: 8px;
+
+    &:focus {
+      outline: none;
+      border-color: v.$color-primary;
+    }
+  }
+}
+
 .table-wrapper {
   background: v.$color-surface;
   border: 1px solid v.$color-border;
@@ -88,38 +108,82 @@
     color: v.$color-text-muted;
   }
 }
-  a {
-    color: v.$color-text;
-    text-decoration: none;
 
-    &:hover {
-      color: v.$color-primary;
-      text-decoration: underline;
-    }
-  }
-.buscador {
-  margin-bottom: 16px;
+a {
+  color: v.$color-text;
+  text-decoration: none;
 
-  &__campo {
-    width: 100%;
-    max-width: 360px;
-    padding: 10px 14px;
-    font: inherit;
-    color: v.$color-text;
-    background: v.$color-surface;
-    border: 1px solid v.$color-border;
-    border-radius: 8px;
-
-    &:focus {
-      outline: none;
-      border-color: v.$color-primary;
-    }
+  &:hover {
+    color: v.$color-primary;
+    text-decoration: underline;
   }
 }
 
 @media (max-width: 719px) {
-  .table th,
-  .table td {
-    padding: 12px 14px;
+  .buscador__campo {
+    max-width: none;
+  }
+
+  .table-wrapper {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .table {
+    min-width: 0;
+
+    thead {
+      display: none;
+    }
+
+    tbody,
+    tr {
+      display: block;
+    }
+
+    tbody tr {
+      margin-bottom: 12px;
+      background: v.$color-surface;
+      border: 1px solid v.$color-border;
+      border-radius: 12px;
+      box-shadow: 0 1px 2px rgb(16 24 40 / 6%);
+    }
+
+    td {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 10px 16px;
+      white-space: normal;
+      border-bottom: 1px solid #eef0f3;
+
+      &::before {
+        content: attr(data-label);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: v.$color-text-muted;
+      }
+
+      &:first-child {
+        display: block;
+      }
+
+      &:first-child::before {
+        content: none;
+      }
+
+      &:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    td.table__empty {
+      padding: 32px 16px;
+    }
   }
 }

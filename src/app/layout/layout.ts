@@ -1,6 +1,6 @@
-import { Component ,inject} from '@angular/core';
+import { Component, inject ,signal} from '@angular/core';
 import { Auth } from '../services/auth';
-import { Router, RouterOutlet ,RouterLink, RouterLinkActive} from '@angular/router';
+import { Router, RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
   selector: 'app-layout',
@@ -10,19 +10,28 @@ import { Router, RouterOutlet ,RouterLink, RouterLinkActive} from '@angular/rout
 })
 export class Layout {
 
-private auth= inject(Auth);
-private router=inject(Router);
- usuario=this.auth.getUsuario(); 
-role = this.auth.getRole();
+  private auth = inject(Auth);
+  private router = inject(Router);
+  usuario = this.auth.getUsuario();
+  role = this.auth.getRole();
+  menuAbierto = signal(false);
 
-logout(){
-  this.auth.logout();
-  this.router.navigate(['/login']);
-
+alternarMenu() {
+  this.menuAbierto.update(abierto => !abierto);
 }
-inicio =
-  this.role === 'Administrador' ? '/admin'
-  : this.role === 'Tecnico' ? '/tecnico'
-  : '/comercial';
+
+cerrarMenu() {
+  this.menuAbierto.set(false);
+}
+
+  logout() {
+    this.auth.logout();
+    this.router.navigate(['/login']);
+
+  }
+  inicio =
+    this.role === 'Administrador' ? '/admin'
+      : this.role === 'Tecnico' ? '/tecnico'
+        : '/comercial';
 
 }

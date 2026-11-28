@@ -10,7 +10,7 @@
   </p>
 </header>
 <div class="buscador">
-  <input #caja class="buscador__campo" type="search" placeholder="Buscar por DNI o teléfono" [value]="busqueda()"
+  <input #caja class="buscador__campo" type="search" placeholder="Buscar por nombre, DNI o teléfono" [value]="busqueda()"
     (input)="busqueda.set(caja.value)" />
 </div>
 
@@ -35,10 +35,10 @@
           </a>
           <span class="cliente__email">{{ s.cliente.email }}</span>
         </td>
-        <td>{{ s.cliente.dni }}</td>
-        <td>{{ s.cliente.telefono }}</td>
-        <td>{{ s.servicio.fibra }}</td>
-        <td>
+        <td data-label="DNI">{{ s.cliente.dni }}</td>
+        <td data-label="Teléfono">{{ s.cliente.telefono }}</td>
+        <td data-label="Fibra">{{ s.servicio.fibra }}</td>
+        <td data-label="Estado">
           <span class="badge badge--{{ s.estado.toLowerCase() }}">{{ s.estado }}</span>
         </td>
       </tr>

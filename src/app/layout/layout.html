@@ -23,18 +23,29 @@
       <button type="button" class="header__logout" (click)="logout()">Cerrar sesión</button>
     </div>
     }
+    <button type="button" class="header__menu" aria-label="Abrir menú"
+  [attr.aria-expanded]="menuAbierto()" (click)="alternarMenu()">
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
   </header>
+  @if (menuAbierto()) {
+<div class="backdrop" (click)="cerrarMenu()"></div>
+}
   <div class="layout__body">
-    <aside class="sidebar">
-      <nav aria-label="Menú principal">
-        <a class="sidebar__link" [routerLink]="inicio" routerLinkActive="sidebar__link--active">Inicio</a>
-        <a class="sidebar__link" routerLink="/solicitudes" routerLinkActive="sidebar__link--active">Lista de
-          solicitudes</a>
-        @if (role === 'Comercial'){
-        <a class="sidebar__link" routerLink="/nueva" routerLinkActive="sidebar__link--active">Nueva solicitud</a>
-        }
-      </nav>
-    </aside>
+  <aside class="sidebar" [class.sidebar--abierto]="menuAbierto()">
+  <nav aria-label="Menú principal">
+    <a class="sidebar__link" [routerLink]="inicio" routerLinkActive="sidebar__link--active"
+      (click)="cerrarMenu()">Inicio</a>
+    <a class="sidebar__link" routerLink="/solicitudes" routerLinkActive="sidebar__link--active"
+      (click)="cerrarMenu()">Lista de solicitudes</a>
+    @if (role === 'Comercial'){
+    <a class="sidebar__link" routerLink="/nueva" routerLinkActive="sidebar__link--active"
+      (click)="cerrarMenu()">Nueva solicitud</a>
+    }
+  </nav>
+</aside>
 
     <main class="layout__content">
       <router-outlet />

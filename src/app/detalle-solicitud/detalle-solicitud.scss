@@ -107,3 +107,32 @@
     margin-left: 0;
   }
 }
+@media (max-width: 719px) {
+  .card {
+    padding: 16px;
+  }
+
+  .datos {
+    grid-template-columns: 1fr;
+    gap: 2px;
+
+    dd {
+      margin-bottom: 10px;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .acciones {
+    width: 100%;
+    margin-left: 0;
+
+    .btn {
+      flex: 1;
+    }
+  }
+
+  .selector__campo {
+    min-width: 0;
+    width: 100%;
+  }
+}
